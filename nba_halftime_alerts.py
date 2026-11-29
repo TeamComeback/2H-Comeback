@@ -512,7 +512,7 @@ def run(forever=False):
         if live or pending:
             time.sleep(POLL_SECONDS)
             continue
-        if halftime_shadow and not upcoming:  # slate finished: one quiet learning update per day
+        if halftime_shadow and halftime_shadow.slate_done(games):  # slate finished: one quiet learning update a day
             halftime_shadow.maybe_digest(notify, games)
         now = datetime.now(timezone.utc)
         next_tip = upcoming[0] if upcoming else None
@@ -523,7 +523,7 @@ def run(forever=False):
             wait = 1800
         else:
             wait = (next_tip - now).total_seconds() - 120
-        wait = max(POLL_SECONDS, min(wait, 1800))
+        wait = max(POLL_SECONDS, min(wait, 600))  # short sleeps: a run must end close to RUN_MINUTES so the next one starts on time
         log(f"No live games; next check in {int(wait // 60)} min")
         time.sleep(wait)
 

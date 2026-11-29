@@ -615,6 +615,18 @@ def build_digest(date_et, rows_all, cands, prev_bench):
     return f"Script log: {games} games, {len(kt)} key-player lines tonight", "\n".join(lines)
 
 
+def slate_done(games):
+    """ET date of the most recent slate that has finished, else None. Finished = it has completed games and no
+    live or upcoming game on that same date. Tomorrow's games (already listed after midnight) don't block it."""
+    done = [g["date_et"] for g in games if g.get("completed")]
+    if not done:
+        return None
+    d = max(done)
+    if any(g["date_et"] == d and g.get("state") in ("pre", "in") for g in games):
+        return None
+    return d
+
+
 def maybe_digest(notify_fn, games):
     """Once per slate, when nothing is live or upcoming and every saved game is graded. Never raises."""
     try:
