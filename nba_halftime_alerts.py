@@ -426,6 +426,11 @@ def make_alert(g, half_scores, late):
     }
     row.update(fetch_dk_lines(g, trail["name"]))
     title, msg = build_message(row, trail["short"], lead["short"], g["clock"] if late else None)
+    if halftime_shadow:  # one extra line: how key players' 2nd halves usually compare to their 1st at this margin
+        try:
+            msg += "\n" + halftime_shadow.alert_lines(trail["short"], lead["short"], lh - th)
+        except Exception as e:
+            log(f"script line skipped: {e}")
     return row, title, msg, trail["short"]
 
 
@@ -507,6 +512,8 @@ def run(forever=False):
         if live or pending:
             time.sleep(POLL_SECONDS)
             continue
+        if halftime_shadow and not upcoming:  # slate finished: one quiet learning update per day
+            halftime_shadow.maybe_digest(notify, games)
         now = datetime.now(timezone.utc)
         next_tip = upcoming[0] if upcoming else None
         if not forever and (next_tip is None or next_tip - now > timedelta(minutes=IDLE_EXIT_MINUTES)):
