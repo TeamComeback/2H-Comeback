@@ -99,3 +99,6 @@ date_et,game_id,matchup,trailing,leading,trail_half,lead_half,deficit,trail_is_h
 20261127,401909332,DAL @ PHX,Dallas Mavericks,Phoenix Suns,53,63,10,0,0,2026-11-27 22:09:45,,,,,,-0.5,-115,108.5,ok,113,109,60,46,14,W,,Y,1
 20261127,401909333,LAL @ SA,San Antonio Spurs,Los Angeles Lakers,38,54,16,1,0,2026-11-27 22:40:34,,,,,,-9.5,-110,109.5,ok,99,96,61,42,19,W,,Y,1
 20261127,401909336,GS @ POR,Golden State Warriors,Portland Trail Blazers,44,67,23,0,0,2026-11-27 22:43:55,,,,,,-0.5,-110,111.5,ok,94,116,50,49,1,W,,N,1
+20261128,401910046,ORL @ WSH,Washington Wizards,Orlando Magic,38,68,30,1,0,2026-11-28 18:04:26,,,,,,-2.5,-120,107.5,ok,91,116,53,48,5,W,,N,1
+20261128,401910047,BKN @ CHA,Charlotte Hornets,Brooklyn Nets,50,73,23,1,0,2026-11-28 19:06:11,,,,,,-7.5,-115,103.5,ok,116,118,66,45,21,W,,N,1
+20261128,401910050,PHI @ HOU,Philadelphia 76ers,Houston Rockets,50,62,12,0,0,2026-11-28 21:33:55,,,,,,4.5,-115,107.5,ok,93,131,43,69,-26,L,,N,1
