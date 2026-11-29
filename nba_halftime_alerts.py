@@ -29,6 +29,11 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
+try:  # Halftime Script Shadow (optional; the bot works unchanged without it)
+    import halftime_shadow
+except Exception:  # pragma: no cover
+    halftime_shadow = None
+
 # ----------------------------------------------------------------- settings
 ET = ZoneInfo("America/New_York")
 ESPN_SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
@@ -448,6 +453,9 @@ def run(forever=False):
         if grade_rows(rows, by_id):
             save_rows(rows)
 
+        if halftime_shadow:  # free: ESPN box scores only, no Odds API credits, never raises
+            halftime_shadow.tick(games)
+
         # 1) new halftime triggers
         for g in games:
             if g["id"] in alerted:
@@ -564,6 +572,11 @@ if __name__ == "__main__":
     args = set(sys.argv[1:])
     if "--report" in args:
         report()
+    elif "--shadow-report" in args:
+        if halftime_shadow:
+            halftime_shadow.report()
+        else:
+            print("halftime_shadow.py not found")
     elif "--test" in args:
         notify("TEST: Knicks down 14 at half vs Celtics",
                "Knicks 48 - Celtics 62 at half\nDK 2H: Knicks +6.5 (-110) | 2H total 112.5\n"

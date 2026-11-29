@@ -67,3 +67,19 @@ Later on Nov 17 Perseverance moved to its own paid key, and the owner gave this 
 remaining balance. The bot now treats `ODDS_API_KEY` as its own (floor 4 credits; set `SHARED_KEY=1` if another
 app ever shares it again). Perseverance also refuses to spend from any key with a free-size plan, so it can't
 touch this balance even if its secret is still the old key.
+
+## Halftime Script Shadow (Nov 29, 2026)
+`halftime_shadow.py` runs inside the watcher (one call per poll) and costs **no Odds API credits**: it uses ESPN's free box score.
+At *every* halftime (any margin) it saves each player's first-half line; after the final it saves their second half
+(overtime included) to `data/shadow_players.csv`. Your alerts and `alerts.csv` are unchanged.
+
+Why: across 2,460 games (2024-26), key players (12+ first-half minutes) produced a very different second half by
+their team's halftime margin. Second-half PRA as a share of first-half PRA: **76%** when leading by 10+, **88%** leading 4-9,
+**94%** close, **98%** trailing 4-9, **97%** trailing 10+. The team that is ahead rests/coasts; the team behind keeps its
+starters playing and scoring. `python nba_halftime_alerts.py --shadow-report` compares this season's live ratios to that
+benchmark (it also prints at the end of each night's Actions run). Give each bucket a few hundred key-player lines first.
+
+Notes: The Odds API has no second-half player-prop market, so this tests the pattern itself, not a bet price.
+Minutes in ESPN's box score are whole minutes, so second-half minutes are +/- 1. A game's snapshot is skipped if its box
+score doesn't add up to the scoreboard after 6 tries. Tests: `python -m unittest tests.test_halftime_shadow -v`.
+`halftime_shadow.lean_text(margin)` returns a one-line benchmark summary for an alert; it is not wired into the push yet.
