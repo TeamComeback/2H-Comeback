@@ -2,13 +2,16 @@ name: NBA halftime alerts
 
 on:
   schedule:
-    # Times are UTC. Only two runs a day, timed around games:
-    #  16:40 UTC (12:40pm EDT / 11:40am EST): weekend/holiday afternoon games; exits in
-    #    seconds on days with nothing in the afternoon.
-    #  23:15 UTC (7:15pm EDT / 6:15pm EST): the evening slate. Runs ~5h45m, so it covers
-    #    the latest West Coast halftimes (10:30pm ET tips) in both EDT and EST.
+    # Times are UTC. Three chained runs a day keep the watcher on from late morning until after the last
+    # West Coast halftime. Each run lasts up to ~5h10m (RUN_MINUTES) and the next one waits its turn
+    # (see "concurrency" below), so there is no gap between them. A run stays alive until the next tip
+    # (IDLE_EXIT_MINUTES = 8h), so it no longer quits when the next game is more than 2h away.
+    #  16:40 UTC (12:40pm EDT / 11:40am EST), 21:40 UTC (4:40pm EST), 02:40 UTC (9:40pm EST)
+    #  Covers about 11:40am to 3am ET. Before (Nov 29 2026) there were only two runs, 11:40am and 6:15pm
+    #  ET, and the 11:40 run quit within seconds, so 3:30pm-5pm tips were never watched.
     - cron: "40 16 * * *"
-    - cron: "15 23 * * *"
+    - cron: "40 21 * * *"
+    - cron: "40 2 * * *"
   workflow_dispatch:      # "Run workflow" button for starting it manually from your phone
     inputs:
       mode:
@@ -18,7 +21,7 @@ on:
         default: watch
 
 concurrency:
-  group: nba-alerts       # never run two watchers at once
+  group: nba-alerts       # never run two watchers at once; a waiting run starts the moment the current one ends
   cancel-in-progress: false
 
 permissions:
@@ -43,7 +46,8 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           MIN_DEFICIT: "10"
-          RUN_MINUTES: "345"
+          RUN_MINUTES: "310"
+          IDLE_EXIT_MINUTES: "480"
         run: |
           if [ "${{ inputs.mode }}" = "test" ]; then
             python nba_halftime_alerts.py --test
@@ -66,6 +70,7 @@ jobs:
         if: always()
         run: |
           python nba_halftime_alerts.py --report || true
+          python nba_halftime_alerts.py --shadow-report || true
           git config user.name "nba-alert-bot"
           git config user.email "nba-alert-bot@users.noreply.github.com"
           git add data/ || true
