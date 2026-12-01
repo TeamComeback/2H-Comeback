@@ -2,16 +2,13 @@ name: NBA halftime alerts
 
 on:
   schedule:
-    # Times are UTC. Three chained runs a day keep the watcher on from late morning until after the last
-    # West Coast halftime. Each run lasts up to ~5h10m (RUN_MINUTES) and the next one waits its turn
-    # (see "concurrency" below), so there is no gap between them. A run stays alive until the next tip
-    # (IDLE_EXIT_MINUTES = 8h), so it no longer quits when the next game is more than 2h away.
-    #  16:40 UTC (12:40pm EDT / 11:40am EST), 21:40 UTC (4:40pm EST), 02:40 UTC (9:40pm EST)
-    #  Covers about 11:40am to 3am ET. Before (Nov 29 2026) there were only two runs, 11:40am and 6:15pm
-    #  ET, and the 11:40 run quit within seconds, so 3:30pm-5pm tips were never watched.
-    - cron: "40 16 * * *"
-    - cron: "40 21 * * *"
-    - cron: "40 2 * * *"
+    # Times are UTC. A start every 20 minutes from 11am to 3am ET (Nov 30 2026). GitHub drops scheduled starts, and on
+    # Nov 30 the 11:40am and 4:40pm ET ones never fired, so halftimes went unwatched. The extra starts are free: the
+    # concurrency group below lets only one watcher run, a start that arrives while one is running just waits (the
+    # newest waiting start replaces older ones), and the waiting start begins the moment the current run ends, so
+    # there is no gap. A run stays alive until the next tip (IDLE_EXIT_MINUTES = 8h) or exits quickly if none is near.
+    # watchdog.yml is the second layer: every 10 minutes it starts the watcher if a game is live and none is running.
+    - cron: "10,30,50 16-23,0-7 * * *"
   workflow_dispatch:      # "Run workflow" button for starting it manually from your phone
     inputs:
       mode:

@@ -31,8 +31,9 @@ Every alert is saved to `data/alerts.csv` and graded automatically after the gam
      Perseverance now has its own paid key in its own repo). `ODDS_API_KEY_2H`, if added, takes priority.
    - `NTFY_TOPIC` = your topic name
 5. **Actions tab → NBA halftime alerts → Run workflow** to start it now. After that it starts
-   itself three times a day (11:40am, 4:40pm and 9:40pm ET) in overlapping runs, so it is watching from late morning
-   until after the last West Coast halftime, and it shuts down when games end.
+   itself every 20 minutes from 11am to 3am ET (extra starts just wait for the running one and take over the moment it ends, so there
+   is no gap), and it shuts down when games end. A second workflow, **Watcher watchdog**, checks every 10 minutes: if a game is live
+   and no watcher is running it starts one and sends you a push ("Halftime watcher was down"), or a louder "DOWN" push if it can't.
 
 ## Checking the theory
 

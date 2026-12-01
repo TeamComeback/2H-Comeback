@@ -1,0 +1,33 @@
+name: Watcher watchdog
+
+on:
+  schedule:
+    # Every 10 minutes from 11am to 3am ET. If a game is live and no watcher run is in progress or waiting, it starts
+    # one and tells your phone (GitHub's own schedule dropped the 11:40am and 4:40pm starts on Nov 30 2026).
+    - cron: "5,15,25,35,45,55 16-23,0-7 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: nba-watchdog
+  cancel-in-progress: true
+
+permissions:
+  actions: write          # lets it start the watcher workflow
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Is the watcher running when games are live?
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python watchdog.py
