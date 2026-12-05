@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 00:35:06",
+ "updated": "2026-12-04 21:38:20",
  "pooled": {
   "0": {
    "n_live": 22,
@@ -46,8 +46,8 @@
    }
   },
   "1": {
-   "n_live": 16,
-   "games_live": 3,
+   "n_live": 21,
+   "games_live": 4,
    "pra": {
     "ratio": 0.9758,
     "lo": 0.9418,
@@ -134,8 +134,8 @@
    }
   },
   "3": {
-   "n_live": 19,
-   "games_live": 3,
+   "n_live": 25,
+   "games_live": 4,
    "pra": {
     "ratio": 0.8818,
     "lo": 0.8505,
