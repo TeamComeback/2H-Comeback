@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05 22:10:01",
+ "updated": "2026-12-06 21:38:08",
  "pooled": {
   "0": {
    "n_live": 28,
@@ -46,8 +46,8 @@
    }
   },
   "1": {
-   "n_live": 25,
-   "games_live": 5,
+   "n_live": 37,
+   "games_live": 7,
    "pra": {
     "ratio": 0.9758,
     "lo": 0.9418,
@@ -90,8 +90,8 @@
    }
   },
   "2": {
-   "n_live": 48,
-   "games_live": 4,
+   "n_live": 80,
+   "games_live": 7,
    "pra": {
     "ratio": 0.9448,
     "lo": 0.9128,
@@ -134,8 +134,8 @@
    }
   },
   "3": {
-   "n_live": 31,
-   "games_live": 5,
+   "n_live": 44,
+   "games_live": 7,
    "pra": {
     "ratio": 0.8818,
     "lo": 0.8505,
