@@ -59,6 +59,11 @@ MIN_DEFICIT = int(os.getenv("MIN_DEFICIT", "10"))          # trailing by >= this
 POLL_SECONDS = int(os.getenv("POLL_SECONDS", "20"))        # how often to check live scores
 RUN_MINUTES = int(os.getenv("RUN_MINUTES", "345"))         # max runtime (GitHub caps jobs at 6h)
 IDLE_EXIT_MINUTES = int(os.getenv("IDLE_EXIT_MINUTES", "120"))  # exit if next tip is further off
+HANDOFF_FILE = os.getenv("HANDOFF_FILE", "/tmp/watcher_handoff")    # written when the run ends on its time limit
+
+# Halftimes the watcher never saw (it was down through Q3): kept apart from alerts.csv so the alert record stays honest.
+MISSED_FIELDS = ["date_et", "game_id", "matchup", "trailing", "leading", "trail_half", "lead_half", "deficit",
+                 "seen_at_et", "final_trail", "final_lead", "trail_2h_margin", "trail_won_2h"]
 ODDS_RETRY_SECONDS = 60                                    # wait between retries if DK 2H line isn't up
 ODDS_MAX_RETRIES = 4
 
@@ -174,6 +179,64 @@ def fetch_current_games():
         for g in fetch_games(d):
             games[g["id"]] = g
     return list(games.values())
+
+
+def missed_path():
+    return os.path.join(os.getenv("DATA_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")), "missed_alerts.csv")
+
+
+def load_missed():
+    try:
+        with open(missed_path()) as f:
+            return list(csv.DictReader(f))
+    except FileNotFoundError:
+        return []
+
+
+def save_missed(rows):
+    os.makedirs(os.path.dirname(missed_path()), exist_ok=True)
+    with open(missed_path(), "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=MISSED_FIELDS, extrasaction="ignore")
+        w.writeheader()
+        for r in rows:
+            w.writerow({k: r.get(k, "") for k in MISSED_FIELDS})
+
+
+def missed_check(g):
+    """A game already past Q3 (or final) whose halftime the watcher never saw: (home_half, away_half) or None."""
+    if g["state"] not in ("in", "post") or (g["state"] == "in" and g["period"] < 4):
+        return None
+    home, away = g["home"], g["away"]
+    if len(home["lines"]) < 2 or len(away["lines"]) < 2:
+        return None
+    return int(sum(home["lines"][:2])), int(sum(away["lines"][:2]))
+
+
+def record_missed(g, half, missed):
+    """Log a qualifying halftime the watcher missed, grade it once the game is final. Returns True if anything changed."""
+    hh, ah = half
+    if abs(hh - ah) < MIN_DEFICIT:
+        return False
+    trail, lead = (g["home"], g["away"]) if hh < ah else (g["away"], g["home"])
+    th, lh = min(hh, ah), max(hh, ah)
+    row = next((r for r in missed if r["game_id"] == g["id"]), None)
+    changed = False
+    if row is None:
+        row = {"date_et": g["date_et"], "game_id": g["id"], "matchup": f'{g["away"]["abbr"]} @ {g["home"]["abbr"]}',
+               "trailing": trail["name"], "leading": lead["name"], "trail_half": th, "lead_half": lh, "deficit": lh - th,
+               "seen_at_et": datetime.now(ET).strftime("%Y-%m-%d %H:%M:%S")}
+        missed.append(row); changed = True
+        try:
+            notify("Missed halftime", f'{row["matchup"]}: {trail["short"]} trailed by {lh - th} at half, but the watcher was '
+                                      f'not running. Logged as missed (not counted in the alert record).', priority=2)
+        except Exception:
+            pass
+    if g["state"] == "post" and not row.get("final_trail"):
+        ft, fl = int(trail["score"]), int(lead["score"])
+        row.update({"final_trail": ft, "final_lead": fl, "trail_2h_margin": (ft - th) - (fl - lh),
+                    "trail_won_2h": "Y" if (ft - th) > (fl - lh) else "N"})
+        changed = True
+    return changed
 
 
 def halftime_check(g):
@@ -439,13 +502,18 @@ def run(forever=False):
     if grade_backlog(rows):
         save_rows(rows)
     alerted = {r["game_id"] for r in rows}
+    missed = load_missed()
     pending = {}  # game_id -> {"tries": n, "next": ts, "game": g, "short": name}
     started = time.time()
     log(f"Watching NBA games: alert when a team trails by {MIN_DEFICIT}+ at halftime")
 
     while True:
         if not forever and time.time() - started > RUN_MINUTES * 60:
-            log("Reached max runtime, exiting")
+            log("Reached max runtime, exiting (handing off to a fresh watcher)")
+            try:                                   # the workflow's "Hand off" step starts the next run itself (Dec 8 2026:
+                open(HANDOFF_FILE, "w").write("1")  # GitHub dropped every scheduled start from 4:43pm to 9:06pm ET)
+            except Exception:
+                pass
             break
         try:
             games = fetch_current_games()
@@ -460,6 +528,17 @@ def run(forever=False):
 
         if halftime_shadow:  # free: ESPN box scores only, no Odds API credits, never raises
             halftime_shadow.tick(games)
+
+        # 0) halftimes missed while no watcher was running (logged apart, graded, never alerted as live)
+        mchg = False
+        for g in games:
+            if g["id"] in alerted:
+                continue
+            mh = missed_check(g)
+            if mh:
+                mchg = record_missed(g, mh, missed) or mchg
+        if mchg:
+            save_missed(missed)
 
         # 1) new halftime triggers
         for g in games:
