@@ -23,6 +23,7 @@ concurrency:
 
 permissions:
   contents: write         # lets the job save data/alerts.csv back to the repo
+  actions: write          # lets a run that hits its time limit start the next watcher itself (hand-off)
 
 jobs:
   watch:
@@ -72,3 +73,18 @@ jobs:
           git config user.email "nba-alert-bot@users.noreply.github.com"
           git add data/ || true
           git diff --cached --quiet || (git commit -m "Alert log $(date -u +%F)" && git pull --rebase && git push)
+
+      # Dec 8 2026: GitHub dropped every scheduled start from 4:43pm to 9:06pm ET, so the 7pm slate went unwatched.
+      # A run that ends on its time limit now starts the next one itself (workflow_dispatch is allowed from GITHUB_TOKEN).
+      # The new run waits in the concurrency group and begins the moment this one ends; with no game near it exits in seconds.
+      - name: Hand off to a fresh watcher
+        if: always() && inputs.mode != 'test'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -f /tmp/watcher_handoff ]; then
+            gh api -X POST repos/${{ github.repository }}/actions/workflows/nba-alerts.yml/dispatches -f ref=main -f 'inputs[mode]=watch' \
+              && echo "Handed off: next watcher queued" || echo "Hand-off failed (the watchdog and schedule are still the backups)"
+          else
+            echo "No hand-off needed (the run ended because no game is near)"
+          fi
