@@ -113,3 +113,4 @@ date_et,game_id,matchup,trailing,leading,trail_half,lead_half,deficit,trail_is_h
 20261210,401937107,NY @ CHA,New York Knicks,Charlotte Hornets,51,62,11,0,0,2026-12-10 20:18:46,,,,,,-6.5,-106,101.5,ok,114,103,63,41,22,W,,Y,1
 20261210,401937111,CLE @ MIA,Cleveland Cavaliers,Miami Heat,42,69,27,0,0,2026-12-10 20:40:20,,,,,,-5.5,-110,118.5,ok,89,139,47,70,-23,L,,N,1
 20261210,401938765,POR @ DAL,Portland Trail Blazers,Dallas Mavericks,55,69,14,0,0,2026-12-10 21:17:22,,,,,,-3.5,-106,110.5,ok,95,129,40,60,-20,L,,N,1
+20261210,401937117,HOU @ LAC,LA Clippers,Houston Rockets,55,70,15,1,0,2026-12-10 23:42:32,,,,,,2.5,-111,109.5,ok,113,127,58,57,1,W,,N,1
