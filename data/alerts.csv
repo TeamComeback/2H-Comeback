@@ -115,3 +115,8 @@ date_et,game_id,matchup,trailing,leading,trail_half,lead_half,deficit,trail_is_h
 20261210,401938765,POR @ DAL,Portland Trail Blazers,Dallas Mavericks,55,69,14,0,0,2026-12-10 21:17:22,,,,,,-3.5,-106,110.5,ok,95,129,40,60,-20,L,,N,1
 20261210,401937117,HOU @ LAC,LA Clippers,Houston Rockets,55,70,15,1,0,2026-12-10 23:42:32,,,,,,2.5,-111,109.5,ok,113,127,58,57,1,W,,N,1
 20261211,401909456,SA @ BOS,San Antonio Spurs,Boston Celtics,40,53,13,0,0,2026-12-11 21:14:14,,,,,,-6.5,-116,103.5,ok,84,94,44,41,3,L,,N,1
+20261212,401910090,MIL @ MEM,Milwaukee Bucks,Memphis Grizzlies,43,67,24,0,0,2026-12-12 18:04:16,,,,,,-0.5,-110,115.5,ok,103,136,60,69,-9,L,,N,1
+20261212,401910091,CHA @ WSH,Charlotte Hornets,Washington Wizards,43,58,15,0,0,2026-12-12 20:10:08,,,,,,-4.5,-118,105.5,ok,96,90,53,32,21,W,,Y,1
+20261212,401910092,ORL @ PHI,Philadelphia 76ers,Orlando Magic,52,68,16,1,0,2026-12-12 20:43:35,,,,,,-5.5,-120,103.5,ok,100,118,48,50,-2,L,,N,1
+20261212,401910094,NY @ MIA,New York Knicks,Miami Heat,43,53,10,0,0,2026-12-12 21:42:08,,,,,,-3.5,-107,108.5,ok,,,,,,,,,
+20261212,401910095,MIN @ PHX,Phoenix Suns,Minnesota Timberwolves,48,71,23,1,0,2026-12-12 22:07:13,,,,,,-4.5,-116,110.5,ok,,,,,,,,,
