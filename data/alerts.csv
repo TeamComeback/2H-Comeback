@@ -132,5 +132,5 @@ date_et,game_id,matchup,trailing,leading,trail_half,lead_half,deficit,trail_is_h
 20261216,401910121,CLE @ ORL,Orlando Magic,Cleveland Cavaliers,45,63,18,1,0,2026-12-16 20:15:43,,,,,,-3.5,-117,112.5,ok,112,130,67,67,0,L,,N,1
 20261216,401910119,PHX @ DET,Detroit Pistons,Phoenix Suns,48,64,16,1,0,2026-12-16 20:17:24,,,,,,-6.5,-110,105.5,ok,108,120,60,56,4,L,,N,1
 20261216,401910124,UTAH @ CHI,Utah Jazz,Chicago Bulls,51,72,21,0,0,2026-12-16 21:15:04,,,,,,-4.5,-112,120.5,ok,96,131,45,59,-14,L,,N,1
-20261216,401910128,MIL @ HOU,Milwaukee Bucks,Houston Rockets,43,69,26,0,0,2026-12-16 21:40:45,,,,,,4.5,-114,118.5,ok,,,,,,,,,
-20261216,401910129,LAL @ MIN,Minnesota Timberwolves,Los Angeles Lakers,57,67,10,1,0,2026-12-16 22:49:56,,,,,,-3.5,-114,108.5,ok,,,,,,,,,
+20261216,401910128,MIL @ HOU,Milwaukee Bucks,Houston Rockets,43,69,26,0,0,2026-12-16 21:40:45,,,,,,4.5,-114,118.5,ok,111,122,68,53,15,W,,N,1
+20261216,401910129,LAL @ MIN,Minnesota Timberwolves,Los Angeles Lakers,57,67,10,1,0,2026-12-16 22:49:56,,,,,,-3.5,-114,108.5,ok,118,121,61,54,7,W,,N,1
