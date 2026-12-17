@@ -128,3 +128,9 @@ date_et,game_id,matchup,trailing,leading,trail_half,lead_half,deficit,trail_is_h
 20261214,401910108,MIA @ CHI,Chicago Bulls,Miami Heat,57,74,17,1,0,2026-12-14 21:12:44,,,,,,1.5,-121,114.5,ok,120,125,63,51,12,W,,N,1
 20261214,401910113,MIN @ UTAH,Utah Jazz,Minnesota Timberwolves,42,61,19,1,0,2026-12-14 22:08:32,,,,,,-2.5,-108,117.5,ok,115,119,73,58,15,W,,N,1
 20261215,401910116,DEN @ POR,Portland Trail Blazers,Denver Nuggets,45,56,11,1,0,2026-12-16 00:11:27,,,,,,-2.5,-107,119.5,ok,111,120,66,64,2,L,,N,1
+20261216,401910120,GS @ IND,Golden State Warriors,Indiana Pacers,53,63,10,0,0,2026-12-16 20:06:16,,,,,,0.5,-109,116.5,ok,106,129,53,66,-13,L,,N,1
+20261216,401910121,CLE @ ORL,Orlando Magic,Cleveland Cavaliers,45,63,18,1,0,2026-12-16 20:15:43,,,,,,-3.5,-117,112.5,ok,112,130,67,67,0,L,,N,1
+20261216,401910119,PHX @ DET,Detroit Pistons,Phoenix Suns,48,64,16,1,0,2026-12-16 20:17:24,,,,,,-6.5,-110,105.5,ok,108,120,60,56,4,L,,N,1
+20261216,401910124,UTAH @ CHI,Utah Jazz,Chicago Bulls,51,72,21,0,0,2026-12-16 21:15:04,,,,,,-4.5,-112,120.5,ok,96,131,45,59,-14,L,,N,1
+20261216,401910128,MIL @ HOU,Milwaukee Bucks,Houston Rockets,43,69,26,0,0,2026-12-16 21:40:45,,,,,,4.5,-114,118.5,ok,,,,,,,,,
+20261216,401910129,LAL @ MIN,Minnesota Timberwolves,Los Angeles Lakers,57,67,10,1,0,2026-12-16 22:49:56,,,,,,-3.5,-114,108.5,ok,,,,,,,,,
