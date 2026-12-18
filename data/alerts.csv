@@ -134,3 +134,5 @@ date_et,game_id,matchup,trailing,leading,trail_half,lead_half,deficit,trail_is_h
 20261216,401910124,UTAH @ CHI,Utah Jazz,Chicago Bulls,51,72,21,0,0,2026-12-16 21:15:04,,,,,,-4.5,-112,120.5,ok,96,131,45,59,-14,L,,N,1
 20261216,401910128,MIL @ HOU,Milwaukee Bucks,Houston Rockets,43,69,26,0,0,2026-12-16 21:40:45,,,,,,4.5,-114,118.5,ok,111,122,68,53,15,W,,N,1
 20261216,401910129,LAL @ MIN,Minnesota Timberwolves,Los Angeles Lakers,57,67,10,1,0,2026-12-16 22:49:56,,,,,,-3.5,-114,108.5,ok,118,121,61,54,7,W,,N,1
+20261217,401910130,POR @ IND,Indiana Pacers,Portland Trail Blazers,47,62,15,1,0,2026-12-17 20:08:05,,,,,,-2.5,-119,110.5,ok,100,108,53,46,7,W,,N,1
+20261217,401910132,ATL @ DEN,Atlanta Hawks,Denver Nuggets,56,66,10,0,0,2026-12-17 22:08:15,,,,,,-1.5,-108,113.5,ok,,,,,,,,,
