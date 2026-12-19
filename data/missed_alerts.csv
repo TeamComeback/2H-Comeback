@@ -1,2 +1,5 @@
 date_et,game_id,matchup,trailing,leading,trail_half,lead_half,deficit,seen_at_et,final_trail,final_lead,trail_2h_margin,trail_won_2h
 20261208,401937079,BOS @ ATL,Atlanta Hawks,Boston Celtics,45,62,17,2026-12-08 23:12:37,97,111,3,Y
+20261218,401910136,UTAH @ BOS,Utah Jazz,Boston Celtics,51,71,20,2026-12-18 22:33:07,129,144,5,Y
+20261218,401910140,HOU @ MEM,Memphis Grizzlies,Houston Rockets,49,67,18,2026-12-18 22:33:07,104,131,-9,N
+20261218,401910141,PHX @ MIL,Milwaukee Bucks,Phoenix Suns,45,60,15,2026-12-18 22:33:07,113,119,9,Y
