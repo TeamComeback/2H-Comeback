@@ -143,3 +143,4 @@ date_et,game_id,matchup,trailing,leading,trail_half,lead_half,deficit,trail_is_h
 20261221,401910161,SAC @ ORL,Sacramento Kings,Orlando Magic,49,70,21,0,0,2026-12-21 20:14:15,,,,,,1.5,-120,106.5,ok,103,136,54,66,-12,L,,N,1
 20261221,401910163,CHI @ MIA,Chicago Bulls,Miami Heat,53,65,12,0,0,2026-12-21 20:42:28,,,,,,0.5,-109,120.5,ok,122,128,69,63,6,W,,N,1
 20261221,401910162,POR @ BKN,Portland Trail Blazers,Brooklyn Nets,49,63,14,0,0,2026-12-21 20:45:51,,,,,,-10.5,-113,107.5,ok,95,112,46,49,-3,L,,N,1
+20261221,401910168,DEN @ LAC,LA Clippers,Denver Nuggets,46,61,15,1,0,2026-12-21 23:33:50,,,,,,1.5,-116,117.5,ok,88,126,42,65,-23,L,,N,1
