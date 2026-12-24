@@ -144,3 +144,7 @@ date_et,game_id,matchup,trailing,leading,trail_half,lead_half,deficit,trail_is_h
 20261221,401910163,CHI @ MIA,Chicago Bulls,Miami Heat,53,65,12,0,0,2026-12-21 20:42:28,,,,,,0.5,-109,120.5,ok,122,128,69,63,6,W,,N,1
 20261221,401910162,POR @ BKN,Portland Trail Blazers,Brooklyn Nets,49,63,14,0,0,2026-12-21 20:45:51,,,,,,-10.5,-113,107.5,ok,95,112,46,49,-3,L,,N,1
 20261221,401910168,DEN @ LAC,LA Clippers,Denver Nuggets,46,61,15,1,0,2026-12-21 23:33:50,,,,,,1.5,-116,117.5,ok,88,126,42,65,-23,L,,N,1
+20261223,401910172,DET @ ATL,Detroit Pistons,Atlanta Hawks,65,80,15,0,0,2026-12-23 20:02:48,,,,,,-2.5,-108,106.5,ok,102,129,37,49,-12,L,,N,1
+20261223,401910175,POR @ BOS,Boston Celtics,Portland Trail Blazers,40,51,11,1,0,2026-12-23 20:35:32,,,,,,-8.5,-119,106.5,ok,107,104,67,53,14,W,,Y,1
+20261223,401910179,HOU @ PHI,Philadelphia 76ers,Houston Rockets,47,65,18,1,0,2026-12-23 20:50:02,,,,,,-1.5,-109,114.5,ok,97,124,50,59,-9,L,,N,1
+20261223,401910180,TOR @ MEM,Toronto Raptors,Memphis Grizzlies,52,75,23,0,0,2026-12-23 21:17:42,,,,,,-2.5,-111,112.5,ok,104,141,52,66,-14,L,,N,1
