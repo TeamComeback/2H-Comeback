@@ -155,3 +155,7 @@ date_et,game_id,matchup,trailing,leading,trail_half,lead_half,deficit,trail_is_h
 20261226,401910189,IND @ UTAH,Utah Jazz,Indiana Pacers,49,61,12,1,0,2026-12-26 18:08:26,,,,,,-2.5,-121,119.5,ok,114,118,65,57,8,W,,N,1
 20261226,401910191,TOR @ ORL,Orlando Magic,Toronto Raptors,43,53,10,1,0,2026-12-26 20:13:31,,,,,,-4.5,-114,109.5,ok,94,84,51,31,20,W,,Y,1
 20261226,401910194,MEM @ LAC,LA Clippers,Memphis Grizzlies,47,68,21,1,0,2026-12-26 23:40:22,,,,,,1.5,-117,108.5,ok,100,122,53,54,-1,W,,N,1
+20261227,401910200,UTAH @ SAC,Sacramento Kings,Utah Jazz,60,75,15,1,0,2026-12-27 19:07:03,,,,,,-2.5,-114,119.5,ok,117,122,57,47,10,W,,N,1
+20261227,401910202,ATL @ SA,Atlanta Hawks,San Antonio Spurs,41,65,24,0,0,2026-12-27 20:02:20,,,,,,-2.5,-113,105.5,ok,96,132,55,67,-12,L,,N,1
+20261227,401910201,POR @ DET,Portland Trail Blazers,Detroit Pistons,40,65,25,0,0,2026-12-27 20:15:05,,,,,,-3.5,-112,106.5,ok,97,104,57,39,18,W,,N,1
+20261227,401910203,IND @ DEN,Indiana Pacers,Denver Nuggets,42,58,16,0,0,2026-12-27 21:14:31,,,,,,2.5,-116,118.5,ok,102,125,60,67,-7,L,,N,1
