@@ -159,3 +159,4 @@ date_et,game_id,matchup,trailing,leading,trail_half,lead_half,deficit,trail_is_h
 20261227,401910202,ATL @ SA,Atlanta Hawks,San Antonio Spurs,41,65,24,0,0,2026-12-27 20:02:20,,,,,,-2.5,-113,105.5,ok,96,132,55,67,-12,L,,N,1
 20261227,401910201,POR @ DET,Portland Trail Blazers,Detroit Pistons,40,65,25,0,0,2026-12-27 20:15:05,,,,,,-3.5,-112,106.5,ok,97,104,57,39,18,W,,N,1
 20261227,401910203,IND @ DEN,Indiana Pacers,Denver Nuggets,42,58,16,0,0,2026-12-27 21:14:31,,,,,,2.5,-116,118.5,ok,102,125,60,67,-7,L,,N,1
+20261228,401910209,GS @ PHX,Golden State Warriors,Phoenix Suns,47,60,13,0,0,2026-12-28 22:05:53,,,,,,1.5,-112,112.5,ok,,,,,,,,,
