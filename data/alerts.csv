@@ -161,3 +161,7 @@ date_et,game_id,matchup,trailing,leading,trail_half,lead_half,deficit,trail_is_h
 20261227,401910203,IND @ DEN,Indiana Pacers,Denver Nuggets,42,58,16,0,0,2026-12-27 21:14:31,,,,,,2.5,-116,118.5,ok,102,125,60,67,-7,L,,N,1
 20261228,401910209,GS @ PHX,Golden State Warriors,Phoenix Suns,47,60,13,0,0,2026-12-28 22:05:53,,,,,,1.5,-112,112.5,ok,107,110,60,50,10,W,,N,1
 20261228,401910210,MIN @ DEN,Denver Nuggets,Minnesota Timberwolves,49,68,19,1,0,2026-12-28 23:45:20,,,,,,-8.5,-117,117.5,ok,101,113,52,45,7,L,,N,1
+20261229,401910213,LAC @ IND,Indiana Pacers,LA Clippers,48,67,19,1,0,2026-12-29 20:05:17,,,,,,-9.5,-118,113.5,ok,120,118,72,51,21,W,,Y,1
+20261229,401910216,MIL @ OKC,Milwaukee Bucks,Oklahoma City Thunder,47,62,15,0,0,2026-12-29 21:05:32,,,,,,2.5,-119,113.5,ok,104,116,57,54,3,W,,N,1
+20261229,401910215,SA @ MEM,Memphis Grizzlies,San Antonio Spurs,35,65,30,1,0,2026-12-29 21:07:33,,,,,,-4.5,-110,106.5,ok,104,123,69,58,11,W,,N,1
+20261229,401910214,MIA @ DAL,Miami Heat,Dallas Mavericks,43,69,26,0,0,2026-12-29 21:17:56,,,,,,-6.5,-113,111.5,ok,99,115,56,46,10,W,,N,1
