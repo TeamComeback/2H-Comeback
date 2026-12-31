@@ -34,6 +34,11 @@ try:  # Halftime Script Shadow (optional; the bot works unchanged without it)
 except Exception:  # pragma: no cover
     halftime_shadow = None
 
+try:  # backup 2nd-half line when no sportsbook has one up (free; the bot works unchanged without it)
+    import kalshi_half
+except Exception:  # pragma: no cover
+    kalshi_half = None
+
 # ----------------------------------------------------------------- settings
 ET = ZoneInfo("America/New_York")
 ESPN_SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
@@ -74,6 +79,10 @@ ALERTS_CSV = os.path.join(DATA_DIR, "alerts.csv")
 # If DraftKings has no 2nd-half markets for the game, fall back to the full-game live spread and total (also 2).
 MARKETS_FULL = "spreads_h2,totals_h2"
 MARKETS_FALLBACK = "spreads,totals"
+# Dec 31 2026: DraftKings plus three backups in the same purchase (up to ten books cost the same as one). A backup's line is shown only
+# while DraftKings has none, always by name, in columns of its own: the record is still graded at DraftKings' line only.
+BACKUPS = [("fanduel", "FanDuel"), ("betmgm", "BetMGM"), ("williamhill_us", "Caesars")]
+BOOKS = ",".join(["draftkings"] + [k for k, _ in BACKUPS])
 
 FIELDS = [
     "date_et", "game_id", "matchup", "trailing", "leading", "trail_half", "lead_half",
@@ -84,6 +93,7 @@ FIELDS = [
     "odds_status",
     "final_trail", "final_lead", "trail_2h_pts", "lead_2h_pts", "trail_2h_margin",
     "cover_2h_spread", "cover_live_spread", "trail_won", "graded",
+    "alt_book", "alt_2h_spread_trail", "alt_2h_spread_price", "alt_2h_total", "est_2h_spread_trail", "est_2h_total",
 ]
 
 
@@ -299,8 +309,22 @@ def find_odds_event(game):
     return None
 
 
+def book_lines(book, trailing_name):
+    """One book's spreads and totals for the trailing team: {"live_spread", "live_price", "live_total", "2h_spread", ...}."""
+    out, tmascot = {}, mascot(trailing_name)
+    for m in book.get("markets", []):
+        key = m.get("key")
+        for o in m.get("outcomes", []):
+            if key in ("spreads", "spreads_h2") and mascot(o.get("name", "")) == tmascot:
+                pre = "live" if key == "spreads" else "2h"
+                out[f"{pre}_spread"], out[f"{pre}_price"] = o.get("point"), o.get("price")
+            elif key in ("totals", "totals_h2") and o.get("name") == "Over":
+                out["live_total" if key == "totals" else "2h_total"] = o.get("point")
+    return out
+
+
 def fetch_dk_lines(game, trailing_name):
-    """Returns dict of DraftKings lines for the trailing team. Never raises."""
+    """Returns dict of DraftKings lines for the trailing team, or a backup book's (alt_*) while DraftKings has none. Never raises."""
     out = {"odds_status": ""}
     if not ODDS_API_KEY:
         out["odds_status"] = "no ODDS_API_KEY"
@@ -317,7 +341,7 @@ def fetch_dk_lines(game, trailing_name):
             _events_cache["t"] = 0
             out["odds_status"] = "game not found on odds feed"
             return out
-        params = {"apiKey": ODDS_API_KEY, "bookmakers": "draftkings",
+        params = {"apiKey": ODDS_API_KEY, "bookmakers": BOOKS,
                   "markets": MARKETS_FULL, "oddsFormat": "american"}
         try:
             data, headers = http_json(f"{ODDS_BASE}/events/{event_id}/odds", params)
@@ -330,20 +354,20 @@ def fetch_dk_lines(game, trailing_name):
         if _credits["rem"] is not None:
             log(f"Odds API credits remaining: {_credits['rem']} ({'shared' if SHARED_KEY else 'own'} key, "
                 f"{headers.get('x-requests-last') or headers.get('X-Requests-Last') or '?'} used by this lookup)")
-        books = [b for b in data.get("bookmakers", []) if b.get("key") == "draftkings"]
-        if not books:
+        books = {b.get("key"): book_lines(b, trailing_name) for b in data.get("bookmakers", [])}
+        dk = books.get("draftkings")
+        for k, name in BACKUPS:
+            L = books.get(k) or {}
+            if L.get("2h_spread") is not None and (dk or {}).get("2h_spread") is None:
+                out.update(alt_book=name, alt_2h_spread_trail=L["2h_spread"], alt_2h_spread_price=L.get("2h_price"), alt_2h_total=L.get("2h_total"))
+                break
+        if dk is None:
             out["odds_status"] = "DraftKings lines not posted"
             return out
-        tmascot = mascot(trailing_name)
-        for m in books[0].get("markets", []):
-            key = m.get("key")
-            for o in m.get("outcomes", []):
-                if key in ("spreads", "spreads_h2") and mascot(o.get("name", "")) == tmascot:
-                    pre = "dk_live" if key == "spreads" else "dk_2h"
-                    out[f"{pre}_spread_trail"] = o.get("point")
-                    out[f"{pre}_spread_price"] = o.get("price")
-                elif key in ("totals", "totals_h2") and o.get("name") == "Over":
-                    out["dk_live_total" if key == "totals" else "dk_2h_total"] = o.get("point")
+        for k, col in (("live_spread", "dk_live_spread_trail"), ("live_price", "dk_live_spread_price"), ("live_total", "dk_live_total"),
+                       ("2h_spread", "dk_2h_spread_trail"), ("2h_price", "dk_2h_spread_price"), ("2h_total", "dk_2h_total")):
+            if k in dk:
+                out[col] = dk[k]
         out["odds_status"] = "ok" if "dk_2h_spread_trail" in out else "2H line not posted yet"
     except Exception as e:
         out["odds_status"] = f"odds error: {e}"
@@ -366,6 +390,20 @@ def fmt_price(p):
     return f" ({p:+d})"
 
 
+def backup_lines(row, trail_short):
+    """What to show while DraftKings has no 2nd-half line: another book's, and Kalshi's estimate. [] when DraftKings has one."""
+    if row.get("dk_2h_spread_trail") not in (None, ""):
+        return []
+    out = []
+    if row.get("alt_2h_spread_trail") not in (None, ""):
+        out.append(f"{row['alt_book']} 2H: {trail_short} {fmt_pts(row['alt_2h_spread_trail'])}"
+                   f"{fmt_price(row.get('alt_2h_spread_price'))} | 2H total {row.get('alt_2h_total') or '?'}")
+    sp, tot = row.get("est_2h_spread_trail"), row.get("est_2h_total")
+    if sp not in (None, "") or tot not in (None, ""):
+        out.append(f"Kalshi estimate 2H: {trail_short} {fmt_pts(sp)} | total {tot if tot not in (None, '') else '?'} (not a price, usually within a point of DK)")
+    return out
+
+
 def build_message(row, trail_short, lead_short, late_clock=None):
     title = f"{trail_short} down {row['deficit']} at half vs {lead_short}"
     lines = []
@@ -380,6 +418,7 @@ def build_message(row, trail_short, lead_short, late_clock=None):
                      f"{fmt_price(row.get('dk_live_spread_price'))} | total {row.get('dk_live_total') or '?'}")
     if row.get("odds_status") not in ("ok", ""):
         lines.append(f"DK: {row['odds_status']}")
+    lines += backup_lines(row, trail_short)
     if row.get("pregame_line"):
         pg = f"Pregame: {row['pregame_line']}"
         if row.get("pregame_total"):
@@ -488,6 +527,8 @@ def make_alert(g, half_scores, late):
         "pregame_line": g["pregame_line"], "pregame_total": g["pregame_total"],
     }
     row.update(fetch_dk_lines(g, trail["name"]))
+    if kalshi_half:  # saved on every alert, so the estimate keeps being checked against DraftKings' real line; shown only without one
+        row.update(kalshi_half.estimate(row))
     title, msg = build_message(row, trail["short"], lead["short"], g["clock"] if late else None)
     if halftime_shadow:  # one extra line: how key players' 2nd halves usually compare to their 1st at this margin
         try:
@@ -495,6 +536,21 @@ def make_alert(g, half_scores, late):
         except Exception as e:
             log(f"script line skipped: {e}")
     return row, title, msg, trail["short"]
+
+
+REASONS = {"2H line not posted yet": "DraftKings never put a 2nd-half line up", "DraftKings lines not posted": "DraftKings had nothing up for this game",
+           "game not found on odds feed": "the odds feed didn't list this game"}
+
+
+def give_up(row, p, when):
+    """One message when DraftKings' 2nd-half line never came: the real reason, and the best line there is instead."""
+    if kalshi_half:                                        # the score is still the halftime one until the 3rd quarter is under way
+        if when != "the 2nd half started":
+            row.update(kalshi_half.estimate(row))
+    why = REASONS.get(row["odds_status"], row["odds_status"])
+    log(f"No DraftKings 2H line for {row['matchup']}: {why} ({when})")
+    notify(f"No DK 2H line: {row['matchup']}", "\n".join([f"{why[0].upper() + why[1:]} ({when})."] + (backup_lines(row, p["short"]) or
+           ["No other book or Kalshi had one either."])), priority=3)
 
 
 def run(forever=False):
@@ -556,7 +612,7 @@ def run(forever=False):
             save_rows(rows)
             alerted.add(g["id"])
             if row["odds_status"] in ("2H line not posted yet", "DraftKings lines not posted") \
-                    or row["odds_status"].startswith(("odds error", "game not found")):
+                    or row["odds_status"].startswith(("odds error", "game not found", "odds skipped: could not read")):
                 pending[g["id"]] = {"tries": 0, "next": time.time() + ODDS_RETRY_SECONDS,
                                     "game": g, "short": short}
 
@@ -568,6 +624,8 @@ def run(forever=False):
             g = by_id.get(gid, p["game"])
             if g["period"] >= 3 and g["status"] != "STATUS_HALFTIME":
                 pending.pop(gid)  # 2nd half started; stop chasing the line
+                give_up(row, p, "the 2nd half started")
+                save_rows(rows)
                 continue
             lines = fetch_dk_lines(g, row["trailing"])
             p["tries"] += 1
@@ -581,8 +639,13 @@ def run(forever=False):
                        f"{fmt_price(lines.get('dk_live_spread_price'))}", priority=3)
                 pending.pop(gid)
             elif p["tries"] >= ODDS_MAX_RETRIES:
+                row.update(lines)
                 pending.pop(gid)
+                give_up(row, p, f"asked {p['tries'] + 1} times")
+                save_rows(rows)
             else:
+                row.update(lines)          # keep the latest reason and any backup book's line
+                save_rows(rows)
                 p["next"] = time.time() + ODDS_RETRY_SECONDS
 
         # 3) decide how long to sleep / whether we're done for the night
