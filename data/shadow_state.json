@@ -1,11 +1,19 @@
 {
- "last_digest": "20261230",
+ "last_digest": "20261231",
  "bench_prev": {
-  "0": 0.955,
+  "0": 0.9541,
   "1": 0.9844,
-  "2": 0.9356,
+  "2": 0.9354,
   "3": 0.8865,
-  "4": 0.761
+  "4": 0.7635
  },
- "candidates": {}
+ "candidates": {
+  "starter_vs_bench|2": {
+   "first_seen": "20261231",
+   "sign": 1,
+   "replicated": false,
+   "p": 0.0062,
+   "confirmed": false
+  }
+ }
 }
