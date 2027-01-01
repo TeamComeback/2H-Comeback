@@ -70,6 +70,15 @@ remaining balance. The bot now treats `ODDS_API_KEY` as its own (floor 4 credits
 app ever shares it again). Perseverance also refuses to spend from any key with a free-size plan, so it can't
 touch this balance even if its secret is still the old key.
 
+## Backup lines (Dec 31, 2026)
+When DraftKings has no 2nd-half line at the buzzer, the alert now shows, in this order:
+1. **FanDuel, BetMGM or Caesars**, by name. They come in the same purchase (up to ten books cost the same 2 credits).
+2. **A Kalshi estimate** (`kalshi_half.py`): Kalshi's live margin and total, free, minus the first half. Not a price. On 91 real halftimes
+   (Nov 15 to Dec 31) it was within a point of DraftKings' 2nd-half spread 81% of the time and its total 73%; within 2 points, 96% and 89%.
+
+The bot keeps asking for DraftKings' line. If it never comes you get one message with the reason. The estimate is saved on every alert
+(`est_2h_*`), a backup book's line in `alt_*`. The record is still graded at DraftKings' line only.
+
 ## Halftime Script Shadow (Nov 29, 2026)
 `halftime_shadow.py` runs inside the watcher (one call per poll) and costs **no Odds API credits**: it uses ESPN's free box score.
 At *every* halftime (any margin) it saves each player's first-half line; after the final it saves their second half
