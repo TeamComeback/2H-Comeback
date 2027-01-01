@@ -170,3 +170,6 @@ date_et,game_id,matchup,trailing,leading,trail_half,lead_half,deficit,trail_is_h
 20261230,401910224,NY @ UTAH,Utah Jazz,New York Knicks,57,67,10,1,0,2026-12-30 22:15:52,,,,,,1.5,-120,108.5,ok,111,115,54,48,6,W,,N,1
 20261231,401910227,MIL @ ATL,Milwaukee Bucks,Atlanta Hawks,46,56,10,0,0,2026-12-31 16:05:32,,,,,,3.5,-108,116.5,ok,111,128,65,72,-7,L,,N,1
 20261231,401910229,ORL @ IND,Indiana Pacers,Orlando Magic,46,61,15,1,0,2026-12-31 16:05:32,,,,,,-5.5,-108,105.5,ok,110,135,64,74,-10,L,,N,1
+20261231,401910231,BKN @ SAC,Sacramento Kings,Brooklyn Nets,52,66,14,1,0,2026-12-31 19:06:21,,,,,,-0.5,-111,109.5,ok,105,129,53,63,-10,L,,N,1
+20261231,401910232,LAL @ NO,New Orleans Pelicans,Los Angeles Lakers,59,69,10,1,0,2026-12-31 21:08:02,,,,,,3.5,-109,110.5,ok,111,116,52,47,5,W,,N,1
+20261231,401910234,NY @ PHX,New York Knicks,Phoenix Suns,52,71,19,0,0,2026-12-31 22:16:04,,,,,,-5.5,-117,104.5,ok,,,,,,,,,
